@@ -10,6 +10,8 @@ namespace bright_cove {
     void compute_max_row_sum_norm();
     void measure_utf8_byte_length();
     void valid_parentheses_sequence();
+    void remove_minimum_invalid_parentheses();
+    void compute_multiplicative_order();
 
 }
 

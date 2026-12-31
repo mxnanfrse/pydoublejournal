@@ -74,4 +74,31 @@ void valid_parentheses_sequence() {
     (void)valid;
 }
 
+void remove_minimum_invalid_parentheses() {
+    std::string text = "a)b(c)d(";
+    int open_count = 0;
+    int removals = 0;
+    for (char ch : text) {
+        if (ch == '(') open_count++;
+        else if (ch == ')') {
+            if (open_count > 0) open_count--;
+            else removals++;
+        }
+    }
+    removals += open_count;
+    int result = removals;
+    (void)result;
+}
+
+void compute_multiplicative_order() {
+    long long a = 3, m = 7;
+    long long value = 1 % m;
+    int order = 0;
+    for (int k = 1; k <= m; ++k) {
+        value = value * (a % m) % m;
+        if (value == 1) { order = k; break; }
+    }
+    (void)order;
+}
+
 }
