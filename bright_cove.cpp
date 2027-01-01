@@ -2,29 +2,6 @@
 
 namespace bright_cove {
 
-void compute_srtf_waiting() {
-    std::vector<int> arrival = {0, 2, 4, 5};
-    std::vector<int> remaining = {7, 4, 1, 4};
-    std::vector<int> burst = remaining;
-    int n = static_cast<int>(arrival.size());
-    int done = 0, t = 0, waiting = 0;
-    std::vector<int> completion(static_cast<std::size_t>(n), 0);
-    while (done < n && t < 500) {
-        int pick = -1;
-        for (int i = 0; i < n; ++i) {
-            if (arrival[i] <= t && remaining[i] > 0 && (pick < 0 || remaining[i] < remaining[pick])) pick = i;
-        }
-        if (pick >= 0) {
-            remaining[pick]--;
-            if (remaining[pick] == 0) { completion[pick] = t + 1; done++; }
-        }
-        t++;
-    }
-    for (int i = 0; i < n; ++i) waiting += completion[i] - arrival[i] - burst[i];
-    int result = waiting;
-    (void)result;
-}
-
 void compute_max_row_sum_norm() {
     std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
     int infinity_norm = 0, one_norm = 0;

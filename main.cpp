@@ -6,7 +6,6 @@ extern "C" void sable_marble();
 extern "C" void golden_signal();
 
 int main() {
-    bright_cove::compute_srtf_waiting();
     bright_cove::compute_max_row_sum_norm();
     bright_cove::measure_utf8_byte_length();
     bright_cove::valid_parentheses_sequence();
