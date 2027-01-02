@@ -7,8 +7,6 @@
 namespace bright_cove {
 
     void compute_max_row_sum_norm();
-    void valid_parentheses_sequence();
-    void compute_multiplicative_order();
 
 }
 

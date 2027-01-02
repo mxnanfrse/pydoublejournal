@@ -19,33 +19,4 @@ void compute_max_row_sum_norm() {
     (void)result;
 }
 
-void valid_parentheses_sequence() {
-    std::string brackets = "{[()()]}([])";
-    std::string stack;
-    bool valid = true;
-    for (char c : brackets) {
-        if (c == '(' || c == '[' || c == '{') {
-            stack.push_back(c);
-        } else {
-            if (stack.empty()) { valid = false; break; }
-            char top = stack.back();
-            stack.pop_back();
-            if ((c == ')' && top != '(') || (c == ']' && top != '[') || (c == '}' && top != '{')) { valid = false; break; }
-        }
-    }
-    if (!stack.empty()) valid = false;
-    (void)valid;
-}
-
-void compute_multiplicative_order() {
-    long long a = 3, m = 7;
-    long long value = 1 % m;
-    int order = 0;
-    for (int k = 1; k <= m; ++k) {
-        value = value * (a % m) % m;
-        if (value == 1) { order = k; break; }
-    }
-    (void)order;
-}
-
 }
